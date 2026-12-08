@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Pembayaran</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="welcome" class="muted">Memuat data...</p>
+        </div>
+        <button id="logout" class="secondary">Keluar</button>
+      </header>
+      <section class="summary">
+        <article class="card">
+          <h2>Total transaksi</h2>
+          <p id="transactions" class="amount">-</p>
+        </article>
+        <article class="card">
+          <h2>Transaksi berhasil</h2>
+          <p id="successful" class="amount">-</p>
+        </article>
+        <article class="card">
+          <h2>Total pembayaran</h2>
+          <p id="total" class="amount">-</p>
+        </article>
+      </section>
+      <p id="message" class="message" role="status"></p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

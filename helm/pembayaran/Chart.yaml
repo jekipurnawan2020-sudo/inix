@@ -1,0 +1,6 @@
+apiVersion: v2
+name: pembayaran
+description: Helm chart untuk aplikasi pembayaran sederhana
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

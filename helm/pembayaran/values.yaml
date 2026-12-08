@@ -1,0 +1,17 @@
+mysql:
+  image: mysql:8.4
+  database: pembayaran
+  user: app
+  password: app
+  rootPassword: root
+  storage: 1Gi
+
+backend:
+  image: pembayaran-backend:1.0
+  jwtSecret: local-development-secret-change-me
+  demoEmail: admin@example.com
+  demoPassword: admin123
+
+frontend:
+  image: pembayaran-frontend:1.0
+  nodePort: 30080
