@@ -73,7 +73,10 @@ docker build -t DOCKERHUB_USERNAME/pembayaran-frontend:1.1 ./frontend
 docker push DOCKERHUB_USERNAME/pembayaran-backend:1.1
 docker push DOCKERHUB_USERNAME/pembayaran-frontend:1.1
 helm upgrade --install pembayaran ./helm/pembayaran --namespace pembayaran --set backend.image=DOCKERHUB_USERNAME/pembayaran-backend:1.1 --set frontend.image=DOCKERHUB_USERNAME/pembayaran-frontend:1.1
+atau 
+helm upgrade --install pembayaran ./helm/pembayaran -n pembayaran --create-namespace --set backend.image=yoyox910/pembayaran-backend:1.1 --set frontend.image=yoyox910/pembayaran-frontend:1.1
 ```
+
 
 ## Mengatur jumlah replica
 
@@ -82,6 +85,8 @@ Chart menyediakan `backend.replicas` dan `frontend.replicas`. Contoh menjalankan
 ```bash
 helm upgrade --install pembayaran ./helm/pembayaran --namespace pembayaran --set backend.image=DOCKERHUB_USERNAME/pembayaran-backend:1.0 --set frontend.image=DOCKERHUB_USERNAME/pembayaran-frontend:1.0 --set backend.replicas=3 --set frontend.replicas=2
 ```
+
+
 
 Pastikan jumlahnya berubah:
 
