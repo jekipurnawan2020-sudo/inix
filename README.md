@@ -79,10 +79,10 @@ Ganti `DOCKERHUB_USERNAME` dengan username Docker Hub Anda. Jalankan dari folder
 
 ```bash
 docker login
-docker build -t DOCKERHUB_USERNAME/pembayaran-backend:1.0 ./backend
-docker build -t DOCKERHUB_USERNAME/pembayaran-frontend:1.0 ./frontend
-docker push DOCKERHUB_USERNAME/pembayaran-backend:1.0
-docker push DOCKERHUB_USERNAME/pembayaran-frontend:1.0
+docker build -t yoyox910/pembayaran-backend:1.0 ./backend
+docker build -t yoyox910/pembayaran-frontend:1.0 ./frontend
+docker push yoyox910/pembayaran-backend:1.0
+docker push yoyox910/pembayaran-frontend:1.0
 ```
 
 Repository image perlu dapat diakses oleh node Kubernetes. Untuk panduan lengkap dan troubleshooting, buka [dokumentasi build dan push ke registry](docs/build-and-push-registry.md).
@@ -138,3 +138,5 @@ helm uninstall pembayaran --namespace pembayaran
 - Helm menggunakan PersistentVolumeClaim untuk data MySQL.
 
 > Kredensial dan secret bawaan hanya untuk percobaan. Ganti sebelum penggunaan selain lokal dan jangan simpan secret produksi di repository.
+
+admin@example.com 

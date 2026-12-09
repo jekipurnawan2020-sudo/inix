@@ -11,6 +11,15 @@ Dokumen ini menjelaskan cara menyiapkan image backend dan frontend agar bisa dia
 
 Ganti `DOCKERHUB_USERNAME` pada semua perintah dengan username Docker Hub Anda. Jangan mengetik tanda `<` atau `>`.
 
+#pasatikan terhubung dengan cluster
+
+```bash
+kubectl config current-context
+kubectl get nodes
+helm version
+```
+
+
 ## 1. Login ke Docker Hub
 
 ```bash
@@ -102,6 +111,15 @@ Backend dan frontend dapat ditambah replica untuk percobaan. Biarkan MySQL satu 
 
 Untuk memperbarui atau menerapkan ulang konfigurasi tanpa menghapus release, gunakan `helm upgrade --install` seperti perintah di atas. Ini cara yang disarankan jika ingin mempertahankan database.
 
+
+##buka aplikasi Buka aplikasi di http://ALAMAT-IP-NODE:30080. Jika NodePort tidak dapat diakses dari jaringan Anda, gunakan:
+
+kubectl port-forward service/frontend 8080:80 -n pembayaran
+Lalu buka http://localhost:8080 dari mesin yang menjalankan perintah itu.
+
+
+Akun demo: admin@example.com / admin123. Chart sudah lolos helm lint
+
 Untuk menghapus aplikasi:
 
 ```bash
@@ -118,3 +136,9 @@ Untuk memasangnya kembali, jalankan perintah `helm upgrade --install` pada bagia
 - `docker build` tidak menemukan folder: jalankan perintah dari folder utama project.
 
 Image lokal di komputer pembuat tidak otomatis tersedia di node controlplane. Karena itu image perlu di-push ke registry yang dapat dijangkau cluster. Nilai image default chart dan kredensial demonya ditujukan untuk percobaan; jangan gunakan konfigurasi tersebut untuk production.
+
+
+helm upgrade --install pembayaran ./helm/pembayaran \
+  --namespace pembayaran --create-namespace \
+  --set backend.image=yoyox910/pembayaran-backend:1.1 \
+  --set frontend.image=yoyox910/pembayaran-frontend:1.1
